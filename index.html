@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>K-FLO | Free bed reporting and recovery house software</title>
-<meta name="description" content="Explore free bed reporting for approved homes with K-FLO Connect. Try a sample recovery house, compare plans or ask for a walkthrough.">
+<meta name="description" content="Explore free bed reporting for approved homes with K-FLO Connect. Try a sample recovery house, compare plans or request a walkthrough.">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://kflo.ai/">
 <meta property="og:type" content="website">
@@ -32,8 +32,8 @@
 <a href="#main" class="skip">Skip to main content</a>
 <header><div class="wrap top">
 <a class="brand" href="#top" aria-label="K-FLO home"><img width="43" height="43" src="/favicon-64.png" alt="">K-FLO</a>
-<nav id="nav" aria-label="Main"><a href="#connect">Free reporting</a><a href="#recovery">Recovery</a><button data-act="tours">Demos</button><a href="#pricing">Pricing</a><a href="#verticals">All products</a><a href="#help">Help</a></nav>
-<div class="tools"><button class="icon" id="theme" title="Switch to dark mode" aria-label="Switch to dark mode"><svg><use href="#moon"/></svg></button><button class="btn small" data-act="login">Sign in <svg><use href="#arrow"/></svg></button><button class="icon" id="mobile" aria-controls="nav" aria-label="Menu" aria-expanded="false"><svg><use href="#menu"/></svg></button></div>
+<nav id="nav" class="main" aria-label="Main"><a href="#connect">Free reporting</a><a href="#recovery">Recovery</a><button data-act="tours">Demos</button><a href="#pricing">Pricing</a><a href="#verticals">All products</a><a href="#why">Why K-FLO</a><a href="#help">Help</a></nav>
+<div class="tools"><button class="icon" id="theme" title="Switch to dark mode" aria-label="Switch to dark mode"><svg><use href="#moon"/></svg></button><button class="btn ghost small" data-act="login">Sign in</button><button class="btn small wide-only" data-act="houseContact">Request a walkthrough</button><button class="icon" id="mobile" aria-controls="nav" aria-label="Menu" aria-expanded="false"><svg><use href="#menu"/></svg></button></div>
 </div></header>
 <main id="main">
 <section class="wrap hero">
@@ -41,8 +41,8 @@
 <div class="tag">Recovery housing software</div>
 <h1>Run the house.<br><span>Prove the work.</span></h1>
 <p>Share open beds for free with Connect. Explore how Recovery House helps your team manage move-ins, weekly fees and shift changes.</p>
-<div class="actions"><button data-act="report" class="btn">Try bed reporting <svg><use href="#arrow"/></svg></button><button data-act="tour" class="btn ghost"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke="none"/></svg>Tour a house</button></div>
-<small class="hint"><svg><use href="#check"/></svg> Free demos with sample data. No sign-in needed.</small>
+<div class="actions"><button data-act="houseContact" class="btn">Request a walkthrough <svg><use href="#arrow"/></svg></button><button data-act="tour" class="btn ghost"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke="none"/></svg>Tour a house</button></div>
+<small class="hint"><svg><use href="#check"/></svg> Free bed reporting. Demos need no sign-in.</small>
 </div>
 <div class="picture"><img class="day" fetchpriority="high" src="./src/assets/house-day.webp" alt="A white house with a welcoming porch in the foothills"><div class="night"></div>
 <button class="snapshot" data-act="tour" aria-label="Explore the eight beds at the sample Maple House"><span class="sample"><b>Maple House</b><small>Sample home</small></span><span class="meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="key"><span>6 occupied</span><span>1 on hold</span><span>1 open</span></span></button>
@@ -61,6 +61,15 @@
 <div class="line"><span>Bed 8</span><strong>Ready for move-in</strong></div>
 <div class="line"><span>Handoff</span><strong>Check bed 7 before reopening</strong></div>
 </div></section>
+<section class="wrap section why" id="why"><div><div class="tag">Why K-FLO</div><h2>Built by someone who runs a house.</h2>
+<p>Ryan Crosser runs a recovery house in north Georgia, and that house runs on K-FLO. The move-ins, weekly fees and shift handoffs in this software come from doing the job.</p>
+<p>When you request a walkthrough, you talk with Ryan.</p><button class="btn" data-act="contact">Talk with Ryan <svg><use href="#arrow"/></svg></button></div>
+<div class="board"><h3>How your information is handled</h3>
+<div class="fact"><svg><use href="#check"/></svg><div><b>Bed counts stay separate from resident records.</b> Connect carries openings, never names or health details.</div></div>
+<div class="fact"><svg><use href="#check"/></svg><div><b>People see what their job needs.</b> Owners, house managers, clinical staff and residents each get their own view.</div></div>
+<div class="fact"><svg><use href="#check"/></svg><div><b>Password sign-in takes two steps.</b> A staff password alone does not open the Recovery workspace.</div></div>
+<a class="text" href="/security">Read how we protect information →</a></div></section>
+<!-- PRICING HOLD (Ryan, 2026-12-29): do not change dollar amounts until he supplies final numbers. -->
 <section class="tint" id="pricing"><div class="wrap section"><div class="tag">Plans for one location</div><h2>Report for free. Add what you need.</h2>
 <p>New paid plans are in preview. No setup fee or per-staff charge. Paid features never buy priority for referrals.</p>
 <div class="grid plans">
@@ -68,16 +77,30 @@
 <article><h3>Recovery House</h3><div class="price">$128.88 <small>/ month</small></div><p>Run one verified location with all its authorized beds and staff.</p><ul><li>Intake, roster and bed holds</li><li>Shift notes and daily tasks</li><li>Weekly fees, balances and receipts</li></ul><button class="btn" data-act="houseContact">Request a walkthrough</button></article>
 <article><h3>Recovery Plus</h3><div class="price">$188.88 <small>/ month</small></div><p>Everything in House, plus reports for one home over a selected period.</p><ul><li>Admissions and discharges</li><li>Occupied bed-days and occupancy</li><li>Planned PDF and CSV exports</li></ul><button class="btn ghost" data-act="plus">See a sample report</button></article>
 </div>
-<p class="fine">Proposed monthly rates per verified location, plus applicable tax. House records payments received elsewhere. Plus does not include grant writing or a full Grants license. Paid enrollment is closed.</p></div></section>
-<section class="wrap section" id="verticals"><div id="platform" class="tag">The K-FLO family</div><h2>Find your workspace.</h2>
-<p>Choose a product for a guided example or sign in to your workspace.</p><button class="text" data-act="tours">Explore all seven demos →</button>
+<p class="fine">Proposed monthly rates per verified location, plus applicable tax. House records payments received elsewhere. Plus does not include grant writing or a full Grants license. New homes start with a walkthrough.</p></div></section>
+<section class="wrap section" id="verticals"><div id="platform" class="tag">The K-FLO family</div><h2>One family of tools.</h2>
+<p>Pick a product to try a guided example. Already have an account? Use Sign in at the top.</p><button class="text" data-act="tours">Explore all seven demos →</button>
 <div class="family">
-<button data-app="connect"><img loading="lazy" src="./src/assets/kflo-connect-coin.webp" alt=""><span>Connect<small>Bed reporting</small></span></button>
-<button data-app="recovery"><img loading="lazy" class="wide" src="./src/assets/kflo-recovery-coin.png" alt=""><span>Recovery<small>House operations</small></span></button>
-<button data-app="behave"><img loading="lazy" src="./src/assets/kflo-behavioral-health-coin.webp" alt=""><span>BeHave<small>Clinical review</small></span></button>
-<button data-app="command"><img loading="lazy" src="./src/assets/kflo-command-coin.webp" alt=""><span>Command<small>Network oversight</small></span></button>
-<button data-app="grants"><img loading="lazy" src="./src/assets/kflo-grants-coin.webp" alt=""><span>Grants<small>Grant intelligence</small></span></button>
+<button data-app="connect"><img loading="lazy" src="./src/assets/coin-connect.webp" alt=""><span>Connect<small>Bed reporting</small></span></button>
+<button data-app="recovery"><img loading="lazy" src="./src/assets/coin-recovery.webp" alt=""><span>Recovery<small>House operations</small></span></button>
+<button data-app="behavior"><img loading="lazy" src="./src/assets/coin-behavior.webp" alt=""><span>Behavior<small>Clinical review</small></span></button>
+<button data-app="command"><img loading="lazy" src="./src/assets/coin-command.webp" alt=""><span>Command<small>Network oversight</small></span></button>
+<button data-app="grants"><img loading="lazy" src="./src/assets/coin-grants.webp" alt=""><span>Grants<small>Grant intelligence</small></span></button>
 </div></section>
+<section class="tint" id="walkthrough"><div class="wrap section ask"><div><div class="tag">Request a walkthrough</div><h2>See it with your house in mind.</h2>
+<p>Tell us about your home. Ryan will follow up to set a time and walk you through it.</p>
+<p>Prefer email? Write to <a class="text" href="mailto:ryan@kflo.ai">ryan@kflo.ai</a>.</p></div>
+<form id="lead" class="board" novalidate>
+<label>What do you need?<select name="topic"><option>Recovery House walkthrough</option><option>Recovery Plus reporting</option><option>Free bed reporting with Connect</option><option>Grants demo</option><option>Command demo</option><option>Behavior demo</option><option>Independent home or outside Georgia</option><option>Something else</option></select></label>
+<div class="pair"><label>Your name<input name="name" autocomplete="name" maxlength="160" required></label><label>Home or organization<input name="company" autocomplete="organization" maxlength="180" required></label></div>
+<div class="pair"><label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label><label><span>Phone <small>optional</small></span><input name="phone" type="tel" autocomplete="tel" maxlength="80"></label></div>
+<div class="pair"><label>State<select name="state" autocomplete="address-level1" required><option value="">Select</option><option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option><option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option><option>District of Columbia</option><option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option><option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option><option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option><option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option><option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option><option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option><option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option><option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option><option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option><option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option><option>Wisconsin</option><option>Wyoming</option></select></label><label><span>Number of beds <small>optional</small></span><input name="beds" type="number" inputmode="numeric" min="0" max="9999"></label></div>
+<label><span>Anything we should know? <small>optional</small></span><textarea name="message" rows="3" maxlength="900"></textarea></label>
+<label class="trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<button class="btn" type="submit">Send request</button>
+<p class="status" id="leadStatus" role="status" aria-live="polite"></p>
+<small class="muted">Please leave out resident names and health information. See our <a class="text" href="/privacy">privacy policy</a>.</small>
+</form></div></section>
 <section class="wrap section help" id="help"><div><div class="tag">Questions &amp; support</div><h2>How can we help?</h2><button class="btn ghost" data-act="support">Contact support</button></div><div>
 <details><summary>Can I report beds without buying Recovery?</summary><p>Yes. Approved homes can report manually in Connect for free, even if they cancel a paid plan. Your organization and reporting permissions must stay current.</p></details>
 <details><summary>What if my Georgia home is independent?</summary><p>The current Connect request is for the Georgia GARR network. If that route doesn’t fit your home, ask us about independent verification before applying.</p><button class="text" data-act="independent">Ask about independent homes →</button></details>
@@ -85,6 +108,6 @@
 <details><summary>What if I lost my phone?</summary><p>If your sign-in screen offers a previously verified backup, use it. Otherwise contact support for the review process. Never email passwords, codes, or resident records.</p></details>
 <details><summary>How do I get a copy of my bill?</summary><p>Contact billing with your business email and organization name. Please leave out payment details and resident information.</p><button class="text" data-act="billing">Contact billing →</button></details></div></section>
 </main>
-<footer id="about"><div class="wrap foot"><img src="./src/assets/kflo-ai-platform-header.webp" alt="K-FLO AI Operations Platform" loading="lazy"><div>Built for the people running recovery homes.<small>© 2026 K-FLO · Powered by Savage &amp; Soul</small></div><button data-act="contact">Talk with Ryan ↗</button><a href="#top">Back to top ↑</a></div></footer>
+<footer id="about"><div class="wrap foot"><img src="./src/assets/kflo-ai-platform-header.webp" alt="K-FLO AI Operations Platform" loading="lazy"><div>Built for the people running recovery homes.<small>© 2026 K-FLO · Powered by Savage &amp; Soul</small></div><nav class="footlinks" aria-label="Footer"><a href="/security">Security</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><button data-act="contact">Talk with Ryan</button><a href="#top">Back to top ↑</a></nav></div></footer>
 <dialog aria-labelledby="heading"><button class="icon close" aria-label="Close dialog" data-act="close">×</button><div id="panel"></div></dialog>
 </body></html>

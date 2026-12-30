@@ -3,9 +3,9 @@ const dlg=$('dialog'), panel=$('#panel')
 const apps={
  connect:['Connect','https://connect.kflo.ai/','Report available beds or check the network directory. Both require approved access.'],
  recovery:['Recovery','https://recovery.kflo.ai/','Open the existing house workspace for your team. New House and Plus subscriptions are still in preview.'],
- behave:['BeHave','https://behavior.kflo.ai/','Preview clinical coordination, consent and referral review. Use fictional information only.'],
+ behavior:['Behavior','https://behavior.kflo.ai/','Preview clinical coordination, consent and referral review. Use fictional information only.'],
  command:['Command','https://command.kflo.ai/','For authorized oversight teams reviewing aggregate activity across programs.'],
- grants:['Grants','https://grants.kflo.ai/','Explore the early grant workspace for funding opportunities and reporting. Separate from the Recovery Plus plan.']
+ grants:['Grants','https://grants.kflo.ai/','Find funding that fits your organization and prepare the review. Grants is in pilot with recovery residence associations. Separate from the Recovery Plus plan.']
 }
 const btn=(id,text,second=false)=>'<button class="btn '+(second?'ghost':'')+'" data-act="'+id+'">'+text+'</button>'
 const link=(url,text,second=false)=>'<a class="btn '+(second?'ghost':'')+'" href="'+url+'">'+text+' ↗</a>'
@@ -22,13 +22,57 @@ function open(tag,title,html){
  dlg.scrollTop=0
 }
 const addresses={
- houseContact:['hello','Recovery House walkthrough','Could we schedule a walkthrough for one recovery home?'],
- contact:['ryan','K-FLO conversation','I would like to learn more about K-FLO.'],
- independent:['welcome','Independent home verification','What verification steps would apply to my recovery home?'],
  support:['support','K-FLO support','I would like help with K-FLO.'],
- billing:['billing','Billing question','I have a question about my organization’s bill.'],
- plusContact:['hello','Recovery Plus reporting','Could you walk me through the planned reporting package?']
+ billing:['billing','Billing question','I have a question about my organization’s bill.']
 }
+// These buttons open the request form with the matching topic selected.
+const requests={
+ houseContact:'Recovery House walkthrough',
+ plusContact:'Recovery Plus reporting',
+ connectContact:'Free bed reporting with Connect',
+ grantsContact:'Grants demo',
+ commandContact:'Command demo',
+ behaviorContact:'Behavior demo',
+ independent:'Independent home or outside Georgia',
+ contact:'Something else'
+}
+const lead=$('#lead')
+function request(topic){
+ if(dlg.open)dlg.close()
+ lead.elements.topic.value=topic
+ $('#walkthrough').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})
+ lead.elements.name.focus({preventScroll:true})
+}
+// Requests land in the K-FLO access-request queue. This endpoint accepts posts from kflo.ai.
+const INTAKE='https://nkwnhdbpktnjvoazjdcf.supabase.co/functions/v1/rph-access-intake'
+const status=(text,kind='')=>{const el=$('#leadStatus');el.textContent=text;el.className='status '+kind}
+lead.addEventListener('submit',async e=>{
+ e.preventDefault()
+ const f=lead.elements
+ let first=null
+ for(const el of [f.name,f.company,f.email,f.state,f.beds]){
+  const bad=!el.checkValidity()||(el.required&&!el.value.trim())
+  el.setAttribute('aria-invalid',String(bad))
+  if(bad&&!first)first=el
+ }
+ if(first){status(first===f.email?'Enter a working email address so we can reply.':first===f.beds?'Enter beds as a whole number.':'Fill in your name, home, email and state.','bad');first.focus();return}
+ if(f.website.value)return status('Request received.','good')
+ const send=lead.querySelector('[type=submit]')
+ send.disabled=true;status('Sending your request…')
+ try{
+  const r=await fetch(INTAKE,{method:'POST',headers:{'content-type':'application/json'},signal:AbortSignal.timeout(15000),body:JSON.stringify({
+   action:'submit',name:f.name.value.trim(),email:f.email.value.trim(),phone:f.phone.value.trim(),company:f.company.value.trim(),
+   niche:f.topic.value,team_size:f.beds.value?f.beds.value+' beds':'',
+   message:['Topic: '+f.topic.value,'State: '+f.state.value,f.beds.value&&'Beds: '+f.beds.value,f.message.value.trim()].filter(Boolean).join('\n'),
+   source:'kflo.ai:walkthrough',submission_channel:'kflo_site',landing_url:location.origin+location.pathname,referrer:document.referrer.split('?')[0]
+  })})
+  const out=await r.json().catch(()=>({}))
+  if(!r.ok||!out.stored)throw 0
+  if(out.replayed)status('We already have a request from this email. To add details, write to ryan@kflo.ai.','good')
+  else{lead.reset();status('Your request is saved. Ryan will follow up by email or phone.','good')}
+ }catch{status('We could not confirm your request. Please email ryan@kflo.ai and we will take it from there.','bad')}
+ finally{send.disabled=false}
+})
 let count=1, reported=null
 function counter(){
  open('Connect demo · Fictional home','How many beds are open?',para('Maple House has eight beds. Practice reporting one opening, or choose zero if the home is full.')+
@@ -65,8 +109,8 @@ const guides={
       ['The search stays open','The home filled its last bed before arrival. Another search for the same need should count as a new search, with the original need still open.',[['Searches','2'],['Placement needs','1'],['Arrivals','0']],[['Try the search again',0]]]
     ]
   },
-  behave:{
-    name:'BeHave',label:'Walk through consent',
+  behavior:{
+    name:'Behavior',label:'Walk through consent',
     steps:[
       ['Check who can decide','A fictional adult already in care wants to share an intake summary. Two staff members have checked the identity match. Choose a scenario.',[['Identity','Verified in example'],['Sign-in','Simulated']],[['Patient can decide',1],['Authority is disputed',2]]],
       ['Review the release','The patient reviews exactly what may be shared, with whom and for how long. An independent clinical review is also required in this example.',[['Recipient','Maple House'],['Purpose','Intake review'],['Record','Intake summary'],['Expires','Friday at noon']],[['Simulate consent and review',3],['Decline',2]]],
@@ -101,7 +145,7 @@ function guide(key,i=0){
  open(name+' · Fictional walkthrough',title,para(copy)+rows(list)+actions+btn('tours','All demos',true)+note('Practice only. No personal data, real decisions or submissions.'))
 }
 function demoList(){
- const items=[['tour','Recovery House','Work a shift'],['report','Connect','Report beds'],['guide-directory-0','Connect','Find a bed'],['plus','Recovery Plus','Read a report'],...['behave','command','grants'].map(k=>['guide-'+k+'-0',guides[k].name,({behave:'Review consent',command:'Count outcomes',grants:'Check a budget'})[k]])]
+ const items=[['tour','Recovery House','Work a shift'],['report','Connect','Report beds'],['guide-directory-0','Connect','Find a bed'],['plus','Recovery Plus','Read a report'],...['behavior','command','grants'].map(k=>['guide-'+k+'-0',guides[k].name,({behavior:'Review consent',command:'Count outcomes',grants:'Check a budget'})[k]])]
  open('Self-guided tours','Choose a demo',para('Try a task with fictional examples. No account needed.')+items.map(([id,name,task])=>'<button data-act="'+id+'" class="choice demo"><span>'+task+'<small>'+name+'</small></span><svg><use href="#arrow"/></svg></button>').join('')+note('These examples illustrate workflows. Some features are still in development.'))
 }
 
@@ -109,7 +153,7 @@ const menus={
  tours:demoList,
  zero(){count=0;counter()},
  houseReport(){count=1;counter()},
- login(){open('Existing accounts','Choose your workspace',para('Use your organization’s approved account.')+Object.entries(apps).map(([k,[name,url]])=>'<a class="choice" href="'+url+'">'+name+(['grants','behave'].includes(k)?' <small>Preview</small>':'')+' <svg><use href="#arrow"/></svg></a>').join('')+btn('support','Need help signing in?',true))},
+ login(){open('Existing accounts','Choose your workspace',para('Use your organization’s approved account.')+Object.entries(apps).map(([k,[name,url]])=>'<a class="choice" href="'+url+'">'+name+(['grants','behavior'].includes(k)?' <small>Preview</small>':'')+' <svg><use href="#arrow"/></svg></a>').join('')+btn('support','Need help signing in?',true))},
  join(){open('Connect · Free for approved homes','Which route fits your home?',para('The current Connect request is for homes applying through Georgia’s GARR network. Use the option below that fits your organization.')+link(apps.connect[1],'Continue to GARR access')+btn('independent','Independent or outside Georgia',true)+btn('report','Try reporting with sample data',true)+note('After approval, follow your invitation to set up sign-in. No payment or resident details are required.'))},
  find(){open('Finding a bed','Who can check openings?',para('Approved coordinators can sign in to Connect and check the homes their organization may view.')+para('Looking for yourself or a loved one? There is no public bed list here. Contact a local recovery home or your referral coordinator to confirm availability, cost and admission requirements.')+btn('guide-directory-0','Try a sample search')+link(apps.connect[1],'Open Connect',true)+btn('support','Ask about directory access',true)+note('Availability does not guarantee admission. Please do not send personal or clinical details.'))},
  report(){count=reported??1;counter()},
@@ -122,6 +166,7 @@ const menus={
  close(){dlg.close()}
 }
 function act(k){
+ if(Object.hasOwn(requests,k))return request(requests[k])
  if(k.startsWith('guide-')){
  const [,key,index]=k.split('-')
  return guide(key,Number(index))
@@ -151,6 +196,6 @@ document.addEventListener('click',e=>{
  }else if(b.dataset.act)act(b.dataset.act)
  else if(b.dataset.app){
  const key=b.dataset.app,[name,url,desc]=apps[key]
- open('K-FLO products',name,para(desc)+(key==='connect'?btn('report','Try bed reporting')+btn('guide-directory-0','Try a sample search',true)+btn('join','Explore free reporting',true):key==='recovery'?btn('tour','Tour a sample house'):btn('guide-'+key+'-0',guides[key].label))+link(url,'Open '+name,true))
+ open('K-FLO products',name,para(desc)+(key==='connect'?btn('report','Try bed reporting')+btn('guide-directory-0','Try a sample search',true)+btn('join','Explore free reporting',true):key==='recovery'?btn('tour','Tour a sample house')+btn('houseContact','Request a walkthrough',true):btn('guide-'+key+'-0',guides[key].label)+btn(key+'Contact','Request a '+name+' demo',true))+(key==='grants'?note('Already in the Grants pilot? <a class="text" href="'+url+'">Sign in here</a>.'):link(url,'Open '+name,true)))
  }
 })
