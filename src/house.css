@@ -40,3 +40,4 @@ form [aria-invalid=true]{border-color:#b42318;box-shadow:0 0 0 1px #b42318}.dark
 .shot{margin:44px 0 0}.shot img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.shot figcaption{font-size:14.5px;color:var(--muted);margin-top:14px}
 .closing{text-align:left}.closing .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 @media(max-width:900px){.phero{padding-top:38px}.does,.products{grid-template-columns:1fr 1fr}}@media(max-width:580px){.does,.products{grid-template-columns:1fr}.phero .btn,.closing .btn{width:100%}.lead{margin-top:36px}}
+.plans article{gap:10px}#plans .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))}#plans .plans ul{margin-bottom:0}

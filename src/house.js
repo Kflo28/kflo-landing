@@ -28,6 +28,7 @@ const addresses={
 // These buttons open the request form with the matching topic selected.
 const requests={
  houseContact:'Recovery walkthrough',
+ recoveryContact:'Recovery walkthrough',
  plusContact:'Recovery pricing',
  connectContact:'Free bed reporting with Connect',
  grantsContact:'Grants demo',
@@ -198,4 +199,6 @@ document.addEventListener('click',e=>{
 // Product pages link here with ?ask=command or ?demo=command.
 const query=new URLSearchParams(location.search), ask=query.get('ask'), demo=query.get('demo')
 if(Object.hasOwn(requests,ask+'Contact'))request(requests[ask+'Contact'])
-else if(Object.hasOwn(guides,demo))guide(demo)
+else if(demo==='recovery')act('tour')
+else if(demo==='connect')act('report')
+else if(['behavior','command','grants'].includes(demo))guide(demo)
