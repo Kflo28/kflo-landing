@@ -18,3 +18,27 @@ dialog .line strong{text-align:right}dialog .line>*{min-width:0;overflow-wrap:an
 dialog .btn{white-space:normal;line-height:1.3}
 @media(max-width:900px){nav button{padding:12px}}
 @media(max-width:400px){dialog h2{font-size:26px}dialog .stack{padding:5px 12px 12px}dialog .line{font-size:14px}.counter output{font-size:19px}}
+/* Pricing stays readable in both site themes. */
+.plan-intro{max-width:84ch}
+.free-plan{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 26px;background:var(--bg);border:1px solid var(--line);border-radius:17px}
+.free-plan h3 span{display:inline-block;color:var(--blue);font-size:16px;letter-spacing:0;margin-left:8px}
+.free-plan p{margin:6px 0 0;max-width:none;font-size:16px}
+.free-plan .btn{flex-shrink:0}
+.grid.plans{margin-top:20px}
+.plans .complete-plan{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.plans .savings{font-size:14px;font-weight:600;background:var(--accent);color:var(--fg);border-radius:9px;padding:10px 13px;margin:-12px 0 5px}
+.plan-extras{margin-top:26px;border-top:1px solid var(--line)}
+.plan-extras details{padding:18px 0}
+.plan-extras summary{align-items:center}
+.plan-extras summary span{margin-left:auto;font-size:15px;color:var(--blue)}
+.plan-extras dl{margin:14px 0 6px}
+.plan-extras dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.plan-extras dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+@media(min-width:901px){.plans article>p:first-of-type{min-height:3.1em}}
+@media(max-width:760px){
+ .free-plan{flex-direction:column;align-items:stretch;padding:21px}
+ .plan-extras summary{display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+ .plan-extras summary span{grid-row:2;margin:0}
+ .plan-extras summary:after{grid-column:2;grid-row:1/3}
+ .plan-extras dl div{flex-direction:column;gap:0}
+}

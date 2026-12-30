@@ -2,10 +2,10 @@ const $=s=>document.querySelector(s)
 const dlg=$('dialog'), panel=$('#panel')
 const apps={
  connect:['Connect','https://connect.kflo.ai/','Report available beds or check the network directory. Both require approved access.'],
- recovery:['Recovery','https://recovery.kflo.ai/','Open the existing house workspace for your team. New House and Plus subscriptions are still in preview.'],
+ recovery:['Recovery','https://recovery.kflo.ai/','Open the existing house workspace for your team. House, Plus and Complete are in preview. Paid enrollment is closed.'],
  behave:['BeHave','https://behavior.kflo.ai/','Preview clinical coordination, consent and referral review. Use fictional information only.'],
  command:['Command','https://command.kflo.ai/','For authorized oversight teams reviewing aggregate activity across programs.'],
- grants:['Grants','https://grants.kflo.ai/','Explore the early grant workspace for funding opportunities and reporting. Separate from the Recovery Plus plan.']
+ grants:['Grants','https://grants.kflo.ai/','Explore the early grant workspace for funding opportunities and reporting. Grants is separate from all Recovery plans.']
 }
 const btn=(id,text,second=false)=>'<button class="btn '+(second?'ghost':'')+'" data-act="'+id+'">'+text+'</button>'
 const link=(url,text,second=false)=>'<a class="btn '+(second?'ghost':'')+'" href="'+url+'">'+text+' ↗</a>'
@@ -22,6 +22,9 @@ function open(tag,title,html){
  dlg.scrollTop=0
 }
 const addresses={
+ completeContact:['hello','Recovery Complete walkthrough','Could we see Recovery Plus with Connect Placement Team for one home?'],
+ placementContact:['hello','Connect Placement plans','Could we discuss placement profiles and user limits for our team?'],
+ organizationContact:['hello','Organization pricing','Could we discuss a quote for our organization?'],
  houseContact:['hello','Recovery House walkthrough','Could we schedule a walkthrough for one recovery home?'],
  contact:['ryan','K-FLO conversation','I would like to learn more about K-FLO.'],
  independent:['welcome','Independent home verification','What verification steps would apply to my recovery home?'],
