@@ -2,10 +2,10 @@ const $=s=>document.querySelector(s)
 const dlg=$('dialog'), panel=$('#panel')
 const apps={
  connect:['Connect','https://connect.kflo.ai/','Report available beds or check the network directory. Both require approved access.'],
- recovery:['Recovery','https://recovery.kflo.ai/','Open the existing house workspace for your team. New House and Plus subscriptions are still in preview.'],
+ recovery:['Recovery','https://recovery.kflo.ai/','Open the existing house workspace for your team.'],
  behavior:['Behavior','https://behavior.kflo.ai/','Preview clinical coordination, consent and referral review. Use fictional information only.'],
  command:['Command','https://command.kflo.ai/','For authorized oversight teams reviewing aggregate activity across programs.'],
- grants:['Grants','https://grants.kflo.ai/','Find funding that fits your organization and prepare the review. Grants is in pilot with recovery residence associations. Separate from the Recovery Plus plan.']
+ grants:['Grants','https://grants.kflo.ai/','Find funding that fits your organization and prepare the review. Grants is in pilot with recovery residence associations.']
 }
 const btn=(id,text,second=false)=>'<button class="btn '+(second?'ghost':'')+'" data-act="'+id+'">'+text+'</button>'
 const link=(url,text,second=false)=>'<a class="btn '+(second?'ghost':'')+'" href="'+url+'">'+text+' ↗</a>'
@@ -27,8 +27,8 @@ const addresses={
 }
 // These buttons open the request form with the matching topic selected.
 const requests={
- houseContact:'Recovery House walkthrough',
- plusContact:'Recovery Plus reporting',
+ houseContact:'Recovery walkthrough',
+ plusContact:'Recovery pricing',
  connectContact:'Free bed reporting with Connect',
  grantsContact:'Grants demo',
  commandContact:'Command demo',
@@ -145,7 +145,7 @@ function guide(key,i=0){
  open(name+' · Fictional walkthrough',title,para(copy)+rows(list)+actions+btn('tours','All demos',true)+note('Practice only. No personal data, real decisions or submissions.'))
 }
 function demoList(){
- const items=[['tour','Recovery House','Work a shift'],['report','Connect','Report beds'],['guide-directory-0','Connect','Find a bed'],['plus','Recovery Plus','Read a report'],...['behavior','command','grants'].map(k=>['guide-'+k+'-0',guides[k].name,({behavior:'Review consent',command:'Count outcomes',grants:'Check a budget'})[k]])]
+ const items=[['tour','Recovery','Work a shift'],['report','Connect','Report beds'],['guide-directory-0','Connect','Find a bed'],['plus','Recovery','Read a report'],...['behavior','command','grants'].map(k=>['guide-'+k+'-0',guides[k].name,({behavior:'Review consent',command:'Count outcomes',grants:'Check a budget'})[k]])]
  open('Self-guided tours','Choose a demo',para('Try a task with fictional examples. No account needed.')+items.map(([id,name,task])=>'<button data-act="'+id+'" class="choice demo"><span>'+task+'<small>'+name+'</small></span><svg><use href="#arrow"/></svg></button>').join('')+note('These examples illustrate workflows. Some features are still in development.'))
 }
 
@@ -161,8 +161,8 @@ const menus={
  review(){open('Connect demo · Review','Confirm this count?',para('Only the current number of openings belongs in this report.')+rows([['Sample location','Maple House'],['Open beds',count]])+btn('confirm','Confirm sample report')+btn('edit','Change count',true))},
  confirm(){reported=count;open('Connect demo · Sample result',count===0?'Zero confirmed':count+' open '+(count===1?'bed':'beds')+' confirmed',para('Your sample count is confirmed. '+(count===0?'Zero tells coordinators the home is full. ':'')+'You can correct the count or withdraw it. Nothing was published.')+btn('edit','Correct the count')+btn('withdraw','Withdraw sample report',true)+btn('join','How to get free access',true))},
  withdraw(){reported=null;open('Connect demo · Report withdrawn','Availability is unknown',para('Maple House no longer has a current count in this example. A withdrawn report is different from a confirmed zero.')+btn('report','Try another count')+btn('tours','All demos',true)+btn('join','How to get free access',true))},
- plus(){open('Recovery Plus · Fictional report','Maple House in June',para('Here’s how a monthly report could summarize a home with eight beds in service for all 30 days.')+rows([['Admissions','3'],['Discharges','2'],['Bed-days in service','240'],['Occupied bed-days','204'],['Occupancy','85%']])+para('204 occupied bed-days divided by 240 bed-days in service gives 85% occupancy. This example has no out-of-service days.')+btn('adjust','What if one bed closes?')+btn('plusContact','Ask about reporting',true)+btn('tours','All demos',true)+note('Illustrative only. No grant submission or award is included.'))},
- adjust(){open('Recovery Plus · Fictional report','Five days out of service',para('Suppose one empty bed was closed for repairs for five days. This example subtracts those days from the available capacity. The residents’ stays did not change.')+rows([['Bed-days in service','240 − 5 = 235'],['Occupied bed-days','204'],['Occupancy','86.8%']])+para('The percentage rose because the home had fewer usable beds. No additional residents moved in.')+btn('plus','Compare the original month')+btn('tours','All demos',true)+note('Sample calculation only. Reporting definitions can vary by program.'))},
+ plus(){open('Recovery · Fictional report','Maple House in June',para('Here’s how a monthly report could summarize a home with eight beds in service for all 30 days.')+rows([['Admissions','3'],['Discharges','2'],['Bed-days in service','240'],['Occupied bed-days','204'],['Occupancy','85%']])+para('204 occupied bed-days divided by 240 bed-days in service gives 85% occupancy. This example has no out-of-service days.')+btn('adjust','What if one bed closes?')+btn('plusContact','Ask about reporting',true)+btn('tours','All demos',true)+note('Illustrative only. No grant submission or award is included.'))},
+ adjust(){open('Recovery · Fictional report','Five days out of service',para('Suppose one empty bed was closed for repairs for five days. This example subtracts those days from the available capacity. The residents’ stays did not change.')+rows([['Bed-days in service','240 − 5 = 235'],['Occupied bed-days','204'],['Occupancy','86.8%']])+para('The percentage rose because the home had fewer usable beds. No additional residents moved in.')+btn('plus','Compare the original month')+btn('tours','All demos',true)+note('Sample calculation only. Reporting definitions can vary by program.'))},
  close(){dlg.close()}
 }
 function act(k){
@@ -174,7 +174,7 @@ function act(k){
  if(Object.hasOwn(menus,k))return menus[k]()
  if(k.startsWith('tour')){
  const i=Number(k.slice(4)||0),[title,copy,lines,next]=tour[i]
- return open('Sample shift · '+(i+1)+' of 5',title,para(copy)+rows(lines)+btn(i===4?'houseReport':'tour'+(i+1),next)+(i===4?btn('plus','See a sample monthly report',true)+btn('houseContact','Ask about Recovery House',true):'')+(i?btn('tour'+(i-1),'Back',true):'')+note('Fictional example. No information is saved.'))
+ return open('Sample shift · '+(i+1)+' of 5',title,para(copy)+rows(lines)+btn(i===4?'houseReport':'tour'+(i+1),next)+(i===4?btn('plus','See a sample monthly report',true)+btn('houseContact','Ask about Recovery',true):'')+(i?btn('tour'+(i-1),'Back',true):'')+note('Fictional example. No information is saved.'))
  }
  const [mail,subject,body]=addresses[k],to=mail+'@kflo.ai'
  open('Contact K-FLO',subject,para('Use your email app or copy the address. Please leave out resident names, health information and sign-in codes.')+'<div class="email">'+to+'</div>'+link('mailto:'+to+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body),'Open email app')+'<button class="btn ghost" id="copy">Copy email address</button>'+note('You choose when to send. This site does not send a message automatically.'))
@@ -194,8 +194,8 @@ document.addEventListener('click',e=>{
  b.title='Switch to '+(dark?'light':'dark')+' mode'
  b.setAttribute('aria-label',b.title)
  }else if(b.dataset.act)act(b.dataset.act)
- else if(b.dataset.app){
- const key=b.dataset.app,[name,url,desc]=apps[key]
- open('K-FLO products',name,para(desc)+(key==='connect'?btn('report','Try bed reporting')+btn('guide-directory-0','Try a sample search',true)+btn('join','Explore free reporting',true):key==='recovery'?btn('tour','Tour a sample house')+btn('houseContact','Request a walkthrough',true):btn('guide-'+key+'-0',guides[key].label)+btn(key+'Contact','Request a '+name+' demo',true))+(key==='grants'?note('Already in the Grants pilot? <a class="text" href="'+url+'">Sign in here</a>.'):link(url,'Open '+name,true)))
- }
 })
+// Product pages link here with ?ask=command or ?demo=command.
+const query=new URLSearchParams(location.search), ask=query.get('ask'), demo=query.get('demo')
+if(Object.hasOwn(requests,ask+'Contact'))request(requests[ask+'Contact'])
+else if(Object.hasOwn(guides,demo))guide(demo)

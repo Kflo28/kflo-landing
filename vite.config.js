@@ -7,6 +7,6 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     assetsDir: 'assets',
-    rollupOptions: { input: ['index.html', 'privacy.html', 'terms.html', 'security.html', '404.html'] },
+    rollupOptions: { input: ['index.html', 'privacy.html', 'terms.html', 'security.html', 'command.html', 'behavior.html', 'grants.html', '404.html'] },
   },
 })
